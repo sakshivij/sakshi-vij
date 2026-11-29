@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sakshi Vij</title>
+<meta name="description" content="Explore Sakshi Vij's work as a map: career, side projects, writing and how to get in touch.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/map.css">
+</head>
+<body class="mapbody">
+
+<main class="stage" id="stage">
+  <svg class="lines" id="lines" aria-hidden="true"></svg>
+  <div id="nodes"></div>
+  <div class="hud">
+    <h1>Sakshi Vij</h1>
+    <p>Backend engineer in Delhi NCR. This is my map: tap any stop to explore, and follow the trail to the X.</p>
+    <a class="simple" href="simple.html">Prefer scrolling? Simple version →</a>
+    <div class="prog"><span class="bar"><i id="progBar"></i></span><span id="progTxt">0 of 0 explored</span></div>
+  </div>
+  <button class="hello" type="button" data-open="contact"><span>✕</span>Say hello</button>
+  <div class="legend">
+    <span><i style="background:var(--mustard)"></i>career line</span>
+    <span><i style="background:var(--ink)"></i>side routes</span>
+    <span><i style="background:var(--coral)"></i>X marks contact</span>
+  </div>
+</main>
+
+
+<aside class="panel" id="panel" role="dialog" aria-modal="false" aria-labelledby="pTitle" hidden>
+  <div class="grab" aria-hidden="true"></div>
+  <div class="phd" id="pHead">
+    <button class="pback" id="pBack" type="button" hidden>← Back</button>
+    <div class="k" id="pKicker"></div>
+    <h2 id="pTitle"></h2>
+    <p id="pLead"></p>
+    <button class="x" id="pClose" type="button" aria-label="Close panel">×</button>
+  </div>
+  <div class="pbd" id="pBody"></div>
+  <div class="pft"><button class="btn" id="prevBtn" type="button">←</button><span id="pPos"></span><button class="btn fill" id="nextBtn" type="button">Next stop →</button></div>
+</aside>
+
+<div class="ask" id="ask" role="dialog" aria-modal="true" aria-labelledby="askTitle" hidden>
+  <div class="askcard">
+    <p class="k">Welcome</p>
+    <h2 id="askTitle">This site is an interactive map.</h2>
+    <p>You can explore my work by tapping stops on the map, or switch to a simpler page you scroll through.</p>
+    <div class="cardlinks">
+      <button class="btn fill" type="button" id="askMap">Explore the map</button>
+      <a class="btn" href="simple.html" id="askSimple">Use the simple version</a>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/content.js" defer></script>
+<script src="assets/js/map.js" defer></script>
+</body>
+</html>

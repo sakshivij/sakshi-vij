@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Hindi tax · Sakshi Vij</title>
+<meta name="description" content="Running 997 FLORES-200 sentences in ten Indian languages through three generations of OpenAI tokenizers — how brutal the token multiplier was, how far it has collapsed, and where it still bites.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html" aria-label="Sakshi Vij, home">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#fff"/><path d="M30.5 15.5c-2-2.2-9.6-2.6-10 2.2-.5 5.6 11 3.6 10.4 10-.5 5.4-9.4 5.6-12.4 2.4" fill="none" stroke="#111" stroke-width="4.2" stroke-linecap="round"/><path d="M26 33.5 34.5 13" fill="none" stroke="#d94b3b" stroke-width="3.6" stroke-linecap="round"/></svg>
+    <span>Sakshi Vij</span>
+  </a>
+  <nav class="nav" aria-label="Main">
+    <a href="../simple.html#about">About</a>
+    <a href="../simple.html#work">Work</a>
+    <a href="../simple.html#projects">Projects</a>
+    <a href="index.html" aria-current="page">Blog</a>
+    <a href="../simple.html#contact">Contact</a>
+    <a href="../index.html">Map view</a>
+  </nav>
+  <div class="social">
+    <a href="https://www.linkedin.com/in/sakshi-vij-b77058126" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11.5H3V9.75Zm6.5 0h3.8v1.6h.06c.53-1 1.84-2.05 3.78-2.05 4.04 0 4.86 2.66 4.86 6.12v5.83h-4v-5.17c0-1.23-.02-2.82-1.72-2.82-1.72 0-1.98 1.34-1.98 2.73v5.26h-4V9.75Z"/></svg></a>
+    <a href="https://github.com/sakshivij" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 1.8a10.2 10.2 0 0 0-3.23 19.88c.51.1.7-.22.7-.49v-1.72c-2.84.62-3.44-1.37-3.44-1.37-.46-1.18-1.13-1.49-1.13-1.49-.93-.63.07-.62.07-.62 1.02.07 1.56 1.05 1.56 1.05.91 1.56 2.39 1.11 2.97.85.09-.66.36-1.11.65-1.37-2.27-.26-4.65-1.13-4.65-5.04 0-1.11.4-2.03 1.05-2.74-.1-.26-.46-1.3.1-2.7 0 0 .86-.28 2.8 1.04a9.7 9.7 0 0 1 5.1 0c1.95-1.32 2.8-1.04 2.8-1.04.56 1.4.2 2.44.1 2.7.66.71 1.05 1.63 1.05 2.74 0 3.92-2.39 4.78-4.66 5.03.37.32.7.94.7 1.9v2.81c0 .27.18.6.7.49A10.2 10.2 0 0 0 12 1.8Z"/></svg></a>
+  </div>
+</header>
+<main class="article">
+  <a class="back" href="index.html">← All posts</a>
+  <h1>The Hindi tax is real. It&#x27;s also collapsing.</h1>
+  <p class="date">30 July 2026 · 7 min read · Sakshi Vij</p>
+  <p class="desc">Running 997 FLORES-200 sentences in ten Indian languages through three generations of OpenAI tokenizers — how brutal the token multiplier was, how far it has collapsed, and where it still bites.</p>
+  <div class="body">
+<p>A few months ago I gave a talk about tokenization. The slide that got the biggest
+reaction wasn't the one explaining byte-pair encoding, or the one about why
+language models can't count the letters in "strawberry."</p>
+<p>It was one line: <strong>"नमस्ते" is six tokens. "Hello" is one.</strong></p>
+<p>The room went quiet, because everyone did the same arithmetic at once. If you pay
+per token and your users write in Hindi, you are paying several times more than an
+English product for the same conversation — and your context window holds a
+fraction as much.</p>
+<p>I said it, people nodded, and I moved on. But I had only checked a handful of
+words. I never measured it properly.</p>
+<p>So I did. The answer turned out to be more interesting than the slide.</p>
+<h2>How I measured it</h2>
+<p>Comparing languages fairly is harder than it looks. If I translate a paragraph
+myself, my Hindi is better than my Tamil and the translation quality contaminates
+the result.</p>
+<p>So I used <strong>FLORES-200</strong>, Meta's parallel evaluation corpus. Every sentence exists
+in 200+ languages, professionally translated from the same source. Same meaning,
+same content, different scripts.</p>
+<p>I ran the full dev set — <strong>997 parallel sentences</strong> — through three generations of
+OpenAI tokenizer, in ten Indian languages plus English:</p>
+<ul>
+<li><code>r50k_base</code> — GPT-2, 50k vocabulary</li>
+<li><code>cl100k_base</code> — GPT-3.5 and GPT-4, 100k vocabulary</li>
+<li><code>o200k_base</code> — GPT-4o, 200k vocabulary</li>
+</ul>
+<p>Because the sentences mean the same thing, tokens-per-sentence is a fair cost
+comparison. Here it is.</p>
+<h2>The result</h2>
+<p><strong>Tokens needed to say the same thing, relative to English:</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Language</th>
+<th style="text-align: right;">GPT-2</th>
+<th style="text-align: right;">GPT-3.5 / GPT-4</th>
+<th style="text-align: right;">GPT-4o</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>English</td>
+<td style="text-align: right;">1.0x</td>
+<td style="text-align: right;">1.0x</td>
+<td style="text-align: right;">1.0x</td>
+</tr>
+<tr>
+<td>Hindi</td>
+<td style="text-align: right;">7.4x</td>
+<td style="text-align: right;">4.8x</td>
+<td style="text-align: right;"><strong>1.6x</strong></td>
+</tr>
+<tr>
+<td>Urdu</td>
+<td style="text-align: right;">6.3x</td>
+<td style="text-align: right;">4.4x</td>
+<td style="text-align: right;"><strong>1.7x</strong></td>
+</tr>
+<tr>
+<td>Bengali</td>
+<td style="text-align: right;">9.6x</td>
+<td style="text-align: right;">5.8x</td>
+<td style="text-align: right;"><strong>1.7x</strong></td>
+</tr>
+<tr>
+<td>Gujarati</td>
+<td style="text-align: right;">12.2x</td>
+<td style="text-align: right;">7.7x</td>
+<td style="text-align: right;"><strong>1.8x</strong></td>
+</tr>
+<tr>
+<td>Marathi</td>
+<td style="text-align: right;">7.8x</td>
+<td style="text-align: right;">5.0x</td>
+<td style="text-align: right;"><strong>1.8x</strong></td>
+</tr>
+<tr>
+<td>Telugu</td>
+<td style="text-align: right;">13.0x</td>
+<td style="text-align: right;">8.4x</td>
+<td style="text-align: right;"><strong>1.9x</strong></td>
+</tr>
+<tr>
+<td>Malayalam</td>
+<td style="text-align: right;">15.1x</td>
+<td style="text-align: right;">8.9x</td>
+<td style="text-align: right;"><strong>2.0x</strong></td>
+</tr>
+<tr>
+<td>Tamil</td>
+<td style="text-align: right;">15.4x</td>
+<td style="text-align: right;">7.6x</td>
+<td style="text-align: right;"><strong>2.0x</strong></td>
+</tr>
+<tr>
+<td>Kannada</td>
+<td style="text-align: right;">13.6x</td>
+<td style="text-align: right;">8.9x</td>
+<td style="text-align: right;"><strong>2.0x</strong></td>
+</tr>
+<tr>
+<td>Punjabi</td>
+<td style="text-align: right;">7.8x</td>
+<td style="text-align: right;">7.8x</td>
+<td style="text-align: right;"><strong>2.6x</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Two things jump out.</p>
+<p><strong>The tax used to be brutal.</strong> In the GPT-2 era, Tamil cost 15 times more than
+English to say the same sentence. Not fifteen percent — fifteen times. Malayalam,
+Kannada, Telugu and Gujarati were all in double digits. If you had built a
+Tamil-language product on that tokenizer, you'd have been paying fifteen times
+your English competitor's bill for identical functionality, and your context
+window would have held a fifteenth as much.</p>
+<p><strong>And it has largely collapsed.</strong> By GPT-4o's tokenizer, no Indian language in
+this set costs more than 2.6x, and most sit under 2x. Hindi went from 7.4x to
+1.6x in two tokenizer generations.</p>
+<p>That's a real engineering achievement and it deserves saying plainly, because the
+"LLMs charge Indians 6x more" claim — the one I made on stage — is now mostly out
+of date. It was true. It is much less true than it was.</p>
+<h2>Why it was so bad, and why it got better</h2>
+<p>Three things stacked up.</p>
+<p><strong>UTF-8 isn't equal-opportunity.</strong> An ASCII character is one byte. A Devanagari or
+Tamil character is three. Before the tokenizer sees anything, the byte sequence is
+already three times longer.</p>
+<p><strong>BPE merges are learned from the training corpus.</strong> "the," "ing," and "tion" earn
+dedicated tokens because they appear constantly in English-dominant training data.
+Common Hindi morphemes largely didn't. When a tokenizer meets sequences it never
+learned to merge, it falls back toward byte-level splitting — which, per the point
+above, means roughly three tokens per character.</p>
+<p><strong>Indic scripts use combining marks.</strong> Matras, virama, nukta — one visual "letter"
+is often several codepoints, each of which is more bytes and more chances to
+fragment.</p>
+<p>You can watch it happen. Here's a FLORES sentence in both languages under GPT-4o:</p>
+<pre><code>An inquiry was established to investigate.        42 chars →  7 tokens
+An | inquiry | was | established | to | investigate | .
+
+छानबीन के लिए एक जाँच गठित की गई थी।               36 chars → 15 tokens
+छ | ान | ब | ीन | के | लिए | एक | ज | ाँच | गठ | ित | की | गई | थी | ।
+</code></pre>
+<p>English reads in whole words. Hindi gets spelled out in pieces — छानबीन, one
+word, becomes four fragments. And this is the <em>good</em> tokenizer.</p>
+<p>What fixed most of it was vocabulary size and training-data mix. Going from 50k to
+200k tokens buys room to give non-English sequences their own merges instead of
+falling back to bytes. <code>भारत</code> was 7 tokens under GPT-2, 5 under GPT-4, and is
+<strong>1 token</strong> under GPT-4o. <code>धन्यवाद</code> went from 9 to 3.</p>
+<h2>What's still true</h2>
+<p>The multiplier is smaller. It hasn't gone away, and it shows up in a place people
+rarely think about.</p>
+<p><strong>Context windows are measured in tokens, not characters.</strong> A 128k window sounds
+identical for every language. It isn't:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Language</th>
+<th style="text-align: right;">Characters that fit in 128k tokens</th>
+<th style="text-align: right;">vs English</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>English</td>
+<td style="text-align: right;">627,539</td>
+<td style="text-align: right;">100%</td>
+</tr>
+<tr>
+<td>Hindi</td>
+<td style="text-align: right;">398,466</td>
+<td style="text-align: right;">63%</td>
+</tr>
+<tr>
+<td>Urdu</td>
+<td style="text-align: right;">375,100</td>
+<td style="text-align: right;">60%</td>
+</tr>
+<tr>
+<td>Tamil</td>
+<td style="text-align: right;">370,751</td>
+<td style="text-align: right;">59%</td>
+</tr>
+<tr>
+<td>Bengali</td>
+<td style="text-align: right;">361,312</td>
+<td style="text-align: right;">58%</td>
+</tr>
+<tr>
+<td>Marathi</td>
+<td style="text-align: right;">346,159</td>
+<td style="text-align: right;">55%</td>
+</tr>
+<tr>
+<td>Gujarati</td>
+<td style="text-align: right;">337,023</td>
+<td style="text-align: right;">54%</td>
+</tr>
+<tr>
+<td>Kannada</td>
+<td style="text-align: right;">329,933</td>
+<td style="text-align: right;">53%</td>
+</tr>
+<tr>
+<td>Telugu</td>
+<td style="text-align: right;">327,383</td>
+<td style="text-align: right;">52%</td>
+</tr>
+<tr>
+<td>Punjabi</td>
+<td style="text-align: right;">242,204</td>
+<td style="text-align: right;">39%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Your Hindi users get about <strong>two-thirds</strong> of the working memory your English users
+get. Your Punjabi users get <strong>under 40%</strong>. The same document that fits comfortably
+in English may not fit at all. RAG systems retrieve fewer passages. Chat histories
+truncate sooner.</p>
+<p>And truncation is silent. Nothing warns you that your system prompt fell off the
+front of the window — you just get a model that has quietly stopped following its
+instructions. That failure arrives sooner in Hindi than in English, on the same
+code, with the same limits.</p>
+<h2>The Punjabi problem</h2>
+<p>The row worth staring at is Punjabi.</p>
+<p>From GPT-2 to GPT-4, every other language in this set improved — Tamil 15.4x to
+7.6x, Gujarati 12.2x to 7.7x, Hindi 7.4x to 4.8x. Punjabi went from 7.8x to 7.8x.
+Nothing. An entire tokenizer generation, and Gurmukhi got no measurable benefit.</p>
+<p>It improved with GPT-4o, but it's still the worst in the set by a wide margin —
+2.6x when everything else is under 2x, and 67 tokens per sentence against
+English's 26.</p>
+<p>I don't know why, and I'd rather say that than guess. But it illustrates something
+about how these gains arrive: not as a rising tide, but language by language,
+depending on what was in the training mix. If your language got picked up, your
+costs dropped by a factor of five. If it didn't, you waited another generation.</p>
+<h2>What to do about it</h2>
+<p><strong>Stop estimating tokens from character counts.</strong> The "roughly 4 characters per
+token" heuristic is calibrated on English and will be wrong by a multiple in
+exactly the case you care about. Count with <code>tiktoken</code> locally before you send.</p>
+<p><strong>Size context buffers per language.</strong> If your prompt assembly assumes English
+density, it will silently overflow for Indic scripts. Measure the real ratio for
+your users' languages.</p>
+<p><strong>Put guardrails where they survive.</strong> Context squeeze eats the front of the window
+first. If your rules live in a system prompt and history grows, the rules are what
+disappear — sooner in Hindi than English.</p>
+<p><strong>Check the tokenizer before you pick a model.</strong> If a meaningful share of your
+traffic is non-English, tokenizer efficiency for <em>your</em> languages belongs in the
+evaluation next to quality and price. A 2x token multiplier can outweigh a
+headline per-token price difference — and as the Punjabi row shows, you cannot
+assume every language moved together.</p>
+<p><strong>Track tokens per session by language.</strong> Not just total spend. That's where you
+find out one segment of your users costs you double.</p>
+<h2>The part I'd still push on</h2>
+<p>Every cost here falls on people already least served by this technology. A student
+in Delhi asking questions in Hindi gets a smaller context window and a larger bill
+than the same student asking in English. That gap is much narrower than it was
+three years ago, which is genuinely good news — and it is not zero.</p>
+<p>None of it was anyone's deliberate choice. It's a downstream consequence of
+training tokenizers on the text that happened to be lying around, which was mostly
+English. But it's measurable, it moves when people work on it, and the languages
+that got attention improved by a factor of five while Punjabi sat still for a
+generation.</p>
+<p>Which mostly says: this is fixable. Somebody just has to measure it and care.</p>
+<hr />
+<p><em>Numbers from FLORES-200 dev (997 parallel sentences per language), <code>tiktoken</code>
+encodings <code>r50k_base</code>, <code>cl100k_base</code> and <code>o200k_base</code>. Measured July 2026.
+Tokenizers change; re-run before quoting these.</em></p>
+  </div>
+  <p style="margin-top:40px"><a class="btn fill" href="../simple.html#contact">Talk to me about this</a></p>
+</main>
+</body>
+</html>

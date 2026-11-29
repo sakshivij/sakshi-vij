@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blog · Sakshi Vij</title>
+<meta name="description" content="Writing by Sakshi Vij on backend systems, AI and how tokenizers treat Indian languages.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html" aria-label="Sakshi Vij, home">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#fff"/><path d="M30.5 15.5c-2-2.2-9.6-2.6-10 2.2-.5 5.6 11 3.6 10.4 10-.5 5.4-9.4 5.6-12.4 2.4" fill="none" stroke="#111" stroke-width="4.2" stroke-linecap="round"/><path d="M26 33.5 34.5 13" fill="none" stroke="#d94b3b" stroke-width="3.6" stroke-linecap="round"/></svg>
+    <span>Sakshi Vij</span>
+  </a>
+  <nav class="nav" aria-label="Main">
+    <a href="../simple.html#about">About</a>
+    <a href="../simple.html#work">Work</a>
+    <a href="../simple.html#projects">Projects</a>
+    <a href="index.html" aria-current="page">Blog</a>
+    <a href="../simple.html#contact">Contact</a>
+    <a href="../index.html">Map view</a>
+  </nav>
+  <div class="social">
+    <a href="https://www.linkedin.com/in/sakshi-vij-b77058126" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11.5H3V9.75Zm6.5 0h3.8v1.6h.06c.53-1 1.84-2.05 3.78-2.05 4.04 0 4.86 2.66 4.86 6.12v5.83h-4v-5.17c0-1.23-.02-2.82-1.72-2.82-1.72 0-1.98 1.34-1.98 2.73v5.26h-4V9.75Z"/></svg></a>
+    <a href="https://github.com/sakshivij" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 1.8a10.2 10.2 0 0 0-3.23 19.88c.51.1.7-.22.7-.49v-1.72c-2.84.62-3.44-1.37-3.44-1.37-.46-1.18-1.13-1.49-1.13-1.49-.93-.63.07-.62.07-.62 1.02.07 1.56 1.05 1.56 1.05.91 1.56 2.39 1.11 2.97.85.09-.66.36-1.11.65-1.37-2.27-.26-4.65-1.13-4.65-5.04 0-1.11.4-2.03 1.05-2.74-.1-.26-.46-1.3.1-2.7 0 0 .86-.28 2.8 1.04a9.7 9.7 0 0 1 5.1 0c1.95-1.32 2.8-1.04 2.8-1.04.56 1.4.2 2.44.1 2.7.66.71 1.05 1.63 1.05 2.74 0 3.92-2.39 4.78-4.66 5.03.37.32.7.94.7 1.9v2.81c0 .27.18.6.7.49A10.2 10.2 0 0 0 12 1.8Z"/></svg></a>
+  </div>
+</header>
+<main class="list">
+  <h1>Blog<span style="color:var(--coral)">.</span></h1>
+  <p class="lede" style="margin-top:16px">Things I measured, built or got curious about. Mostly backend systems and AI.</p>
+  <div id="posts"></div>
+  <div class="next" id="drafts"></div>
+</main>
+<script src="../assets/js/content.js"></script>
+<script>
+{
+  const esc = t => String(t).replace(/[&<>"']/g, m => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[m]));
+  const fmt = d => new Date(d + 'T00:00:00').toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric'});
+  const posts = (window.POSTS || []).slice().sort((a, b) => b.date.localeCompare(a.date));
+  document.getElementById('posts').innerHTML = posts.map(p => `<a class="post" href="${esc(p.slug)}.html"><div>
+      <p class="muted" style="margin:0 0 10px">${esc(fmt(p.date))} · ${p.mins} min read</p>
+      <h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p><div class="go">Read the post</div></div>
+      <div class="chips" style="align-self:end">${p.tags.map(t => `<span class="chip">${esc(t)}</span>`).join('')}</div></a>`).join('');
+  document.getElementById('drafts').innerHTML = (window.DRAFTS || []).map(d => `<div><span>Coming up</span><b>${esc(d)}</b></div>`).join('');
+}
+</script>
+</body>
+</html>
