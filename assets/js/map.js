@@ -42,14 +42,14 @@ const stops = [
    kicker: 'Writing', title: 'Blog', lead: 'Things I measured, built or got curious about.', body: () => postList()},
   {id: 'recognition', label: 'Recognition', sub: '3 highlights', c: C.blush, L: [500, 530], P: [100, 720],
    kicker: 'Beyond the day job', title: 'Recognition', lead: '',
-   body: () => `<ul class="plain"><li><b>1st place, internal hackathon</b><span>Juniper Square · AI tool to automate client data onboarding</span></li><li><b>Published paper</b><span>Springer, 2018 · Test path optimisation with the Firefly algorithm · <a href="https://link.springer.com/chapter/10.1007/978-981-13-0761-4_69">Read the paper</a></span></li><li><b>Microsoft Learn Student Ambassador</b><span>Microsoft, 2020</span></li></ul>`},
+   body: () => `<ul class="plain"><li class="hl"><img class="lg" src="assets/logos/juniper.png" alt="" width="28" height="28" loading="lazy"><div><b>1st place, internal hackathon</b><span>Juniper Square · AI tool to automate client data onboarding</span></div></li><li class="hl"><img class="lg" src="assets/logos/springer.png" alt="" width="28" height="28" loading="lazy"><div><b>Published paper</b><span>Springer, 2018 · Test path optimisation with the Firefly algorithm · <a href="https://link.springer.com/chapter/10.1007/978-981-13-0761-4_69">Read the paper</a></span></div></li><li class="hl"><img class="lg" src="assets/logos/microsoft.png" alt="" width="28" height="28" loading="lazy"><div><b>Microsoft Learn Student Ambassador</b><span>Microsoft, 2020</span></div></li></ul>`},
   {id: 'community', label: 'Community', sub: 'mentoring', c: C.blush, L: [680, 530], P: [300, 720],
    kicker: 'Beyond the day job', title: 'Community', lead: '',
-   body: () => `<ul class="plain"><li><b>Co-organiser, PyLadies Delhi</b><span>Meetups for women who code in Python</span></li><li><b>Java mentor, Coding Coach</b><span>2019 – 2021</span></li><li><b>CS tutor, Chegg</b><span>200+ students worldwide, 2018 – 2020</span></li></ul>`},
+   body: () => `<ul class="plain"><li class="hl"><img class="lg" src="assets/logos/pyladies.png" alt="" width="28" height="28" loading="lazy"><div><b>Co-organiser, PyLadies Delhi</b><span>Meetups for women who code in Python</span></div></li><li class="hl"><span class="lg lgi">CC</span><div><b>Java mentor, Coding Coach</b><span>2019 – 2021</span></div></li><li class="hl"><img class="lg" src="assets/logos/chegg.png" alt="" width="28" height="28" loading="lazy"><div><b>CS tutor, Chegg</b><span>200+ students worldwide, 2018 – 2020</span></div></li></ul>`},
 
   {id: 'talks', label: 'Talks', sub: `${TALKS.length} talk${TALKS.length === 1 ? '' : 's'}`, hub: true, c: C.teal, L: [860, 530], P: [500, 720],
    kicker: 'Speaking', title: 'Talks', lead: 'Where I\'ve spoken, with links to the event and slides.',
-   body: () => `<div class="rows">${TALKS.map(t => `<div class="row static"><span class="rt"><b>${esc(t.title)}</b><span>${esc(t.event)} · ${esc(fmtDate(t.date))} · ${esc(t.place)}</span><em>${esc(t.about)}</em><span class="tl">${t.link ? `<a href="${esc(t.link)}">Event page</a>` : ''}${t.slides ? `<a href="${esc(t.slides)}">Slides</a>` : ''}</span></span></div>`).join('')}</div>`},
+   body: () => `<div class="rows">${TALKS.map(t => `<div class="row static">${t.logo ? `<img class="lg" src="assets/logos/${esc(t.logo)}.png" alt="" width="28" height="28">` : ''}<span class="rt"><b>${esc(t.title)}</b><span>${esc(t.event)} · ${esc(fmtDate(t.date))} · ${esc(t.place)}</span><em>${esc(t.about)}</em><span class="tl">${t.link ? `<a href="${esc(t.link)}">Event page</a>` : ''}${t.slides ? `<a href="${esc(t.slides)}">Slides</a>` : ''}</span></span></div>`).join('')}</div>`},
 
   {id: 'contact', label: 'Contact', sub: 'X marks the spot', c: C.coral, cink: '#fff', x: true, L: [905, 330], P: [100, 390],
    kicker: 'You found it', title: "Let's talk.", lead: "Backend systems, distributed workflows, tokenizers, or a tech question you're stuck on.",
@@ -129,7 +129,7 @@ const render = () => {
       <span class="dot">${st.x ? '✕' : st.hub ? ({blog: POSTS.length, projects: PROJECTS.length, talks: TALKS.length}[st.id]) : seen.has(st.id) ? '✓' : ''}</span><span class="lbl"><b>${esc(st.label)}</b><small>${esc(st.sub)}</small></span></button>`).join('');
   nodesEl.querySelectorAll('.node').forEach(n => {
     const st = byId[n.dataset.id], dot = n.querySelector('.dot');
-    n.style.left = `${ox + st[K][0] * s - n.offsetWidth / 2}px`;
+    n.style.left = `${Math.max(4, Math.min(W - n.offsetWidth - 4, ox + st[K][0] * s - n.offsetWidth / 2))}px`;
     n.style.top = `${oy + st[K][1] * s - dot.offsetTop - dot.offsetHeight / 2}px`;
   });
   const cur = panel.hidden ? null : order[current];

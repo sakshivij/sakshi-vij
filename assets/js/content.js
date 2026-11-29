@@ -100,7 +100,7 @@ window.COMPANIES = [
 
 window.TALKS = [
   {
-    title: 'Tokenization & LLMs', event: 'Women in Python, PyDelhi', date: '2026-02-28', place: 'Gurugram',
+    title: 'Tokenization & LLMs', event: 'Women in Python, PyDelhi', logo: 'pydelhi', date: '2026-02-28', place: 'Gurugram',
     about: 'How tokenizers split text, and the hidden language tax LLMs put on Indian languages.',
     link: 'https://www.commudle.com/communities/pydelhi/events/women-in-python-celebrating-international-women-s-day',
     slides: 'https://docs.google.com/presentation/d/1g4J6MCHxaqVaK2yDalOFxPjPIfE5UFwR4p8nktPue9M/edit?usp=sharing'

@@ -121,7 +121,7 @@ if (coTabs && coPanel && window.COMPANIES) {
     document.getElementById('wDrafts').innerHTML = (window.DRAFTS || []).map(d => `<div><span>Coming up</span><b>${esc(d)}</b></div>`).join('');
   }
   const wt = document.getElementById('wTalks');
-  if (wt) wt.innerHTML = (window.TALKS || []).map(t => `<div class="talk"><span class="d">${esc(fmt(t.date))} · ${esc(t.place)}</span><h3>${esc(t.title)}</h3><p>${esc(t.event)}. ${esc(t.about)}</p>
+  if (wt) wt.innerHTML = (window.TALKS || []).map(t => `<div class="talk">${t.logo ? `<img class="lg tl-logo" src="assets/logos/${esc(t.logo)}.png" alt="" width="36" height="36">` : ''}<span class="d">${esc(fmt(t.date))} · ${esc(t.place)}</span><h3>${esc(t.title)}</h3><p>${esc(t.event)}. ${esc(t.about)}</p>
       <div class="links">${t.slides ? `<a class="btn fill" href="${esc(t.slides)}">Slides</a>` : ''}${t.link ? `<a class="btn" href="${esc(t.link)}">Event page</a>` : ''}</div></div>`).join('');
 }
 

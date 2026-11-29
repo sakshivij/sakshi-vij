@@ -309,3 +309,33 @@ p.edu{margin-top:28px;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:16px}
 @media (max-width:520px){.toolbox div{grid-template-columns:minmax(0,1fr)}}
 .pc p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .pgrid{grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+@media (max-width:899px){.paint{display:none}}
+
+/* logos */
+.plain li.hl{display:grid;grid-template-columns:28px minmax(0,1fr);gap:0 14px;align-items:start}
+.plain li.hl b,.plain li.hl span{display:block}
+.lg{width:28px;height:28px;border-radius:7px;object-fit:contain;margin-top:2px;filter:grayscale(1);opacity:.75;transition:filter .2s,opacity .2s;background:#fff}
+.lgi{display:grid;place-items:center;font:800 11px Figtree,sans-serif;color:#fff;background:var(--ink);filter:none;opacity:.75}
+.plain li.hl:hover .lg,.talk:hover .lg,.row:hover .lg{filter:none;opacity:1}
+.tl-logo{width:36px;height:36px;float:right;margin:0 0 8px 12px}
+.row .lg{flex:none;align-self:flex-start;margin-top:4px}
+@media (hover:none){.lg{filter:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.lg{transition:none}}
+
+/* compact mobile header with a menu button */
+.menu{display:none}
+@media (max-width:640px){
+  :root{--head:60px}
+  .top{height:var(--head);min-height:0;flex-wrap:nowrap;padding:0 16px;gap:12px}
+  .logo span{display:inline}
+  .menu{display:grid;align-content:center;gap:5px;margin-left:auto;width:44px;height:44px;padding:0 10px;border:0;border-radius:10px;background:transparent;cursor:pointer}
+  .menu i{display:block;height:2.5px;border-radius:2px;background:#fff;transition:transform .2s,opacity .2s}
+  .top.open .menu i:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+  .top.open .menu i:nth-child(2){opacity:0}
+  .top.open .menu i:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+  .nav{display:none;position:absolute;left:0;right:0;top:var(--head);margin:0;width:auto;flex-direction:column;gap:0;padding:6px 16px 14px;background:var(--black);border-top:1px solid #2a2a2a;box-shadow:0 18px 30px rgba(0,0,0,.25)}
+  .top.open .nav{display:flex}
+  .nav a{font-size:18px;padding:13px 0;border-bottom:1px solid #2a2a2a}
+  .nav a:last-child{border-bottom:0}
+}
+@media (max-width:640px) and (prefers-reduced-motion:reduce){.menu i{transition:none}}

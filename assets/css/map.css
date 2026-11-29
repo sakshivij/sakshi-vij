@@ -128,3 +128,6 @@ body.mapbody{--head:0px}
 .row .tl a{font-weight:700;font-size:14.5px;color:var(--coral);text-underline-offset:4px}
 .pbd .plain li{padding:12px 0}
 .pbd .plain span{line-height:1.45}
+@media (max-width:400px){.node{max-width:106px}.node b{font-size:12px}.node small{font-size:10.5px}.hello{min-height:44px;font-size:15px;padding:0 16px 0 6px}.hello span{width:32px;height:32px}}
+@media (max-height:620px){.hud h1{font-size:24px}.hud .simple{margin-top:4px;font-size:14px}.hud .prog{margin-top:6px}}
+@media (max-width:400px){.lines .tag{display:none}}
