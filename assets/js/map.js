@@ -53,7 +53,7 @@ const stops = [
 
   {id: 'contact', label: 'Contact', sub: 'X marks the spot', c: C.coral, cink: '#fff', x: true, L: [905, 330], P: [100, 390],
    kicker: 'You found it', title: "Let's talk.", lead: "Backend systems, distributed workflows, tokenizers, or a tech question you're stuck on.",
-   body: () => `<a class="mail2" href="mailto:sakshivij12@gmail.com">sakshivij12@gmail.com</a><div class="cardlinks"><button class="btn fill" type="button" id="copyMail">Copy email</button><a class="btn" href="https://www.linkedin.com/in/sakshi-vij-b77058126">LinkedIn</a><a class="btn" href="https://github.com/sakshivij">GitHub</a></div><p class="muted" style="margin-top:18px">Based in Delhi NCR. I usually reply within a couple of days.</p>`}
+   body: () => `<a class="mail2" href="mailto:sakshivij12@gmail.com">sakshivij12@gmail.com</a><div class="cardlinks"><button class="btn fill" type="button" id="copyMail">Copy email</button><a class="btn" href="https://www.linkedin.com/in/sakshi-vij-b77058126">LinkedIn</a><a class="btn" href="https://github.com/sakshivij">GitHub</a></div><p class="muted" style="margin-top:18px">I usually reply within a couple of days.</p>`}
 ];
 const byId = Object.fromEntries(stops.map(s => [s.id, s]));
 const order = ['about', 'igdtuw', 'blackstone', 'galytix', 'juniper', 'projects', 'ideas', 'blog', 'talks', 'recognition', 'community', 'contact'];
